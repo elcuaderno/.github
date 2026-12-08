@@ -1,6 +1,8 @@
-# El Cuaderno
+<p align="center">
+  <img src="https://raw.githubusercontent.com/elcuaderno/.github/main/brand/avatar.png" width="200" alt="Daftar's icon: a panda that writes in a notebook">
+</p>
 
-![Daftar's icon: a panda that writes in a notebook](https://raw.githubusercontent.com/elcuaderno/.github/main/brand/avatar.png)
+# El Cuaderno
 
 _El cuaderno_ is Spanish for "the notebook", as _daftar_ is in Persian. This organisation is the home of **Daftar**.
 
