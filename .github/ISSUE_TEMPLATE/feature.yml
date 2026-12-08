@@ -1,0 +1,47 @@
+name: Feature request
+description: Suggest something new or a change.
+labels: [enhancement]
+body:
+  - type: dropdown
+    id: app
+    attributes:
+      label: App
+      multiple: true
+      options:
+        - Daftar for Linux
+        - Daftar for macOS
+        - Daftar for Android
+        - daftar-cli
+        - Packaging (Homebrew, AUR, container image)
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What you want to do, and what stops you today.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: The proposal
+      description: How you would like it to work.
+    validations:
+      required: true
+  - type: dropdown
+    id: vault
+    attributes:
+      label: Does it change what is written in the vault?
+      description: A change to the files every app reads starts as a spec in https://github.com/elcuaderno/daftar-linux/tree/main/docs/specs.
+      options:
+        - "No, it only changes how an app shows or does things"
+        - "Yes, it changes what is written in the vault"
+        - "I do not know"
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives
+      description: Other ways you considered, and how Obsidian or its plugins do it, if they do.

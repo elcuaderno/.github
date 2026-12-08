@@ -1,0 +1,30 @@
+---
+name: actionlint
+on:
+  workflow_call:
+    inputs:
+      version:
+        description: The actionlint release to run.
+        type: string
+        default: 1.7.12
+
+permissions:
+  contents: read
+
+jobs:
+  actionlint:
+    name: actionlint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Download actionlint
+        id: actionlint
+        shell: bash
+        env:
+          VERSION: ${{ inputs.version }}
+        run: bash <(curl -sSfL "https://raw.githubusercontent.com/rhysd/actionlint/v${VERSION}/scripts/download-actionlint.bash") "${VERSION}"
+      - name: Check workflow files
+        shell: bash
+        run: ${{ steps.actionlint.outputs.executable }} -color

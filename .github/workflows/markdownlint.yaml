@@ -1,0 +1,27 @@
+---
+name: Markdown lint
+on:
+  workflow_call:
+    inputs:
+      globs:
+        description: Newline-separated globs of the Markdown files to lint.
+        type: string
+        default: |
+          **/*.md
+          #node_modules
+          #**/node_modules
+
+permissions:
+  contents: read
+
+jobs:
+  markdownlint:
+    name: markdownlint-cli2
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: DavidAnson/markdownlint-cli2-action@v25
+        with:
+          globs: ${{ inputs.globs }}

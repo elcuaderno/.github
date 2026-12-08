@@ -1,0 +1,19 @@
+---
+name: Continuous Integration
+on:
+  push:
+  pull_request:
+
+# A newer push to the same branch makes the older run's answer irrelevant.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  markdownlint:
+    uses: ./.github/workflows/markdownlint.yaml
+  actionlint:
+    uses: ./.github/workflows/actionlint.yaml

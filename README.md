@@ -1,0 +1,40 @@
+# elcuaderno/.github
+
+_El cuaderno_ is Spanish for "the notebook", the Spanish word for the Persian _daftar_.
+
+This is the community health repository of the [elcuaderno](https://github.com/elcuaderno) organisation, the home of Daftar. GitHub uses its files for every repository in the organisation that has no file of its own.
+
+## What is here
+
+- [`profile/README.md`](profile/README.md) is the organisation's front page: what Daftar is, and every repository in it.
+- [`brand/`](brand/) has the logo, the avatar and the social preview image.
+- [`SECURITY.md`](SECURITY.md) says how to report a vulnerability: through GitHub's private vulnerability reporting, never in a public issue.
+- [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) apply to every repository.
+- [`.github/ISSUE_TEMPLATE/`](.github/ISSUE_TEMPLATE/) has the bug and feature issue forms, and [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) is the pull request template.
+- [`.github/workflows/`](.github/workflows/) has reusable workflows that other repositories call.
+
+## Reusable workflows
+
+Call them from a job in another repository's workflow:
+
+```yaml
+jobs:
+  markdownlint:
+    uses: elcuaderno/.github/.github/workflows/markdownlint.yaml@main
+  actionlint:
+    uses: elcuaderno/.github/.github/workflows/actionlint.yaml@main
+```
+
+`markdownlint.yaml` runs [markdownlint-cli2](https://github.com/DavidAnson/markdownlint-cli2) on `**/*.md`; the `globs` input changes the files, and a `.markdownlint-cli2.yaml` in the calling repository changes the rules. `actionlint.yaml` runs [actionlint](https://github.com/rhysd/actionlint) on the workflows; the `version` input picks the release.
+
+## Checks
+
+```bash
+just ci
+```
+
+It runs markdownlint-cli2 through `pnpm dlx` and actionlint (the installed one, else through `go run`), the same checks as the CI workflow.
+
+## License
+
+[MIT](LICENSE)
