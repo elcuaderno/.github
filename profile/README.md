@@ -19,6 +19,7 @@ The website, [elcuaderno.github.io](https://elcuaderno.github.io), has the downl
 | [daftar-android](https://github.com/elcuaderno/daftar-android) | Daftar for Android, in Kotlin with Jetpack Compose: offline reading, an editor, tasks with a board, home screen widgets and quick capture. |
 | [homebrew-tap](https://github.com/elcuaderno/homebrew-tap) | `brew tap elcuaderno/tap`: the Daftar cask for macOS and the `daftar-cli` formula. |
 | [elcuaderno.github.io](https://github.com/elcuaderno/elcuaderno.github.io) | The website, with install steps for every platform. |
+| [bocetos](https://github.com/elcuaderno/bocetos) | Design proposals for the apps, each as [a page](https://elcuaderno.github.io/bocetos/) and a PDF. |
 | [.github](https://github.com/elcuaderno/.github) | This profile, the community files, the brand and the shared workflows. |
 
 ## How they fit together
