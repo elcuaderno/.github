@@ -14,4 +14,4 @@ sips -c 940 940 icon.png --out /tmp/crop.png && sips -z 500 500 /tmp/crop.png --
 rsvg-convert -w 1280 -h 640 social-preview.svg -o social-preview.png
 ```
 
-The panda in `social-preview.svg` is `icon.png` at 540 pixels, embedded as base64 and clipped to the tile.
+The panda in `social-preview.svg` is `icon.png` at 540 pixels, embedded as base64 and clipped to the tile. The word "Daftar" is Literata (weight 700) drawn as paths, so no font is needed to render it.
