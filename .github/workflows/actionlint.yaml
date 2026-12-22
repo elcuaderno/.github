@@ -7,6 +7,10 @@ on:
         description: The actionlint release to run.
         type: string
         default: 1.7.12
+      sha256:
+        description: The SHA-256 of that release's linux_amd64 archive.
+        type: string
+        default: 8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8
 
 permissions:
   contents: read
@@ -16,15 +20,36 @@ jobs:
     name: actionlint
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: Download actionlint
-        id: actionlint
-        shell: bash
         env:
           VERSION: ${{ inputs.version }}
-        run: bash <(curl -sSfL "https://raw.githubusercontent.com/rhysd/actionlint/v${VERSION}/scripts/download-actionlint.bash") "${VERSION}"
+          SHA256: ${{ inputs.sha256 }}
+        run: |
+          curl -fsSL --retry 4 "https://github.com/rhysd/actionlint/releases/download/v${VERSION}/actionlint_${VERSION}_linux_amd64.tar.gz" -o "$RUNNER_TEMP/actionlint.tar.gz"
+          echo "$SHA256  $RUNNER_TEMP/actionlint.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/actionlint.tar.gz" -C "$RUNNER_TEMP" actionlint
       - name: Check workflow files
-        shell: bash
-        run: ${{ steps.actionlint.outputs.executable }} -color
+        run: '"$RUNNER_TEMP/actionlint" -color'
+
+  zizmor:
+    name: zizmor
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Download zizmor
+        env:
+          VERSION: 1.33.1
+          SHA256: 3e6a301c7a820a2501915f5a9de8c0486da82bdec7965f068477538a98743d43
+        run: |
+          curl -fsSL --retry 4 "https://github.com/zizmorcore/zizmor/releases/download/v${VERSION}/zizmor-x86_64-unknown-linux-gnu.tar.gz" -o "$RUNNER_TEMP/zizmor.tar.gz"
+          echo "$SHA256  $RUNNER_TEMP/zizmor.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/zizmor.tar.gz" -C "$RUNNER_TEMP"
+      # Offline, so its answer depends on the files alone. A caller answers a
+      # finding it keeps with a `# zizmor: ignore[rule]` on its line.
+      - name: Check the workflows' security
+        run: '"$RUNNER_TEMP/zizmor" --offline --min-severity medium .github/workflows'

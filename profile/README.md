@@ -23,18 +23,9 @@ The website, [elcuaderno.github.io](https://elcuaderno.github.io), has the downl
 
 ## How they fit together
 
-```text
-                 one vault: Markdown files in a Git repository
-                                     |
-         +---------------+-----------+-----------+------------------+
-         |               |                       |                  |
-   daftar-linux     daftar-mac            daftar-android        daftar-cli
-   (GTK 4)          (SwiftUI)             (Compose)             (terminal, CI,
-         |               |                       |               MCP for agents)
-         +---------------+-----------+-----------+------------------+
-                                     |
-               docs/specs/ in daftar-linux: the rules all of them keep
-```
+- **One vault:** Markdown files in a Git repository that you own.
+- **Four programs that read and write it:** daftar-linux, daftar-mac and daftar-android are the apps, and `daftar-cli` is for a terminal, CI and agents. A change that one of them pushes reaches the others with Git.
+- **One set of rules:** the specs in `docs/specs/` of daftar-linux, which all of them keep.
 
 The three apps share no code, but they share rules. A rule that more than one app keeps is written once as a spec in [daftar-linux/docs/specs](https://github.com/elcuaderno/daftar-linux/tree/main/docs/specs), and each app has tests by the spec's names. `daftar-cli` formats, lints and audits a vault, answers queries, and serves the vault to AI agents over MCP, on stdio or over HTTP (`ghcr.io/elcuaderno/daftar-cli`).
 

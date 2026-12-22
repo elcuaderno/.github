@@ -25,7 +25,7 @@ jobs:
     uses: elcuaderno/.github/.github/workflows/actionlint.yaml@main
 ```
 
-`markdownlint.yaml` runs [markdownlint-cli2](https://github.com/DavidAnson/markdownlint-cli2) on `**/*.md`; the `globs` input changes the files, and a `.markdownlint-cli2.yaml` in the calling repository changes the rules. `actionlint.yaml` runs [actionlint](https://github.com/rhysd/actionlint) on the workflows; the `version` input picks the release.
+`markdownlint.yaml` runs [markdownlint-cli2](https://github.com/DavidAnson/markdownlint-cli2) on `**/*.md`; the `globs` input changes the files, and a `.markdownlint-cli2.yaml` in the calling repository changes the rules. `actionlint.yaml` runs [actionlint](https://github.com/rhysd/actionlint) and [zizmor](https://github.com/zizmorcore/zizmor), which looks for security problems, on the workflows. The `version` input picks the actionlint release and goes with `sha256`, the checksum of its `linux_amd64` archive.
 
 ## Checks
 
@@ -33,7 +33,7 @@ jobs:
 just ci
 ```
 
-It runs markdownlint-cli2 through `pnpm dlx` and actionlint (the installed one, else through `go run`), the same checks as the CI workflow.
+It runs markdownlint-cli2 through `pnpm dlx`, actionlint (the installed one, else through `go run`) and zizmor (skipped when it is not installed), the same checks as the CI workflow.
 
 ## License
 
