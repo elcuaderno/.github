@@ -17,7 +17,7 @@ actionlint:
 zizmor:
     #!/usr/bin/env sh
     if command -v zizmor >/dev/null 2>&1; then
-        zizmor --offline --min-severity medium .github/workflows
+        zizmor --offline --min-severity medium .github/workflows actions
     else
         echo "zizmor is not installed: skipping (brew install zizmor)"
     fi

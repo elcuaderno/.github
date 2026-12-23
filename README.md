@@ -12,6 +12,7 @@ This is the community health repository of the [elcuaderno](https://github.com/e
 - [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) apply to every repository.
 - [`.github/ISSUE_TEMPLATE/`](.github/ISSUE_TEMPLATE/) has the bug and feature issue forms, and [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) is the pull request template.
 - [`.github/workflows/`](.github/workflows/) has reusable workflows that other repositories call.
+- [`actions/`](actions/) has the actions that other repositories use as a step.
 
 ## Reusable workflows
 
@@ -26,6 +27,18 @@ jobs:
 ```
 
 `markdownlint.yaml` runs [markdownlint-cli2](https://github.com/DavidAnson/markdownlint-cli2) on `**/*.md`; the `globs` input changes the files, and a `.markdownlint-cli2.yaml` in the calling repository changes the rules. `actionlint.yaml` runs [actionlint](https://github.com/rhysd/actionlint) and [zizmor](https://github.com/zizmorcore/zizmor), which looks for security problems, on the workflows. The `version` input picks the actionlint release and goes with `sha256`, the checksum of its `linux_amd64` archive.
+
+## Actions
+
+`setup-daftar-cli` puts a released `daftar-cli` on the `PATH` of a Linux or macOS job, for a vault that formats, lints and audits its notes in CI:
+
+```yaml
+steps:
+  - uses: elcuaderno/.github/actions/setup-daftar-cli@main
+  - run: daftar-cli check
+```
+
+It installs the newest release, or the one the `version` input names, and stops when the archive does not match the `SHA256SUMS` of that release. That finds a damaged download, not a release that was replaced together with its checksums.
 
 ## Checks
 

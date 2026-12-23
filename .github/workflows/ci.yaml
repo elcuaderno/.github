@@ -17,3 +17,16 @@ jobs:
     uses: ./.github/workflows/markdownlint.yaml
   actionlint:
     uses: ./.github/workflows/actionlint.yaml
+  setup-daftar-cli:
+    name: setup-daftar-cli
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./actions/setup-daftar-cli
+        id: cli
+      - name: Run the daftar-cli it installed
+        env:
+          VERSION: ${{ steps.cli.outputs.version }}
+        run: test "$(daftar-cli --version)" = "daftar-cli $VERSION"
