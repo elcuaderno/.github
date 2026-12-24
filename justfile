@@ -21,3 +21,8 @@ zizmor:
     else
         echo "zizmor is not installed: skipping (brew install zizmor)"
     fi
+
+# Makes the banner and the social previews again, after a change of their scripts; needs uv and rsvg-convert.
+brand:
+    uv run --no-project --with fonttools,brotli,uharfbuzz,pillow brand/make-banner.py
+    uv run --no-project --with fonttools,brotli,uharfbuzz,pillow brand/make-social.py
