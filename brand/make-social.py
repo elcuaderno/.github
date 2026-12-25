@@ -82,7 +82,6 @@ def lettering(line, y, size, color, width=775):
 
 tile = (
     Image.open(root / "icon.png")
-    .crop((114, 113, 1140, 1139))
     .resize((720, 720), Image.Resampling.LANCZOS)
 )
 data = io.BytesIO()

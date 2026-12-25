@@ -54,7 +54,6 @@ def line(s, x, y, size, c, F=sans):
 
 im = (
     Image.open(root / "icon.png")
-    .crop((114, 114, 1140, 1139))
     .resize((760, 760), Image.Resampling.LANCZOS)
 )
 a = io.BytesIO()
