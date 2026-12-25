@@ -23,6 +23,7 @@ The website, [elcuaderno.github.io](https://elcuaderno.github.io), has the downl
 | [homebrew-tap](https://github.com/elcuaderno/homebrew-tap) | `brew tap elcuaderno/tap`: the Daftar cask for macOS and the `daftar-cli` formula. |
 | [elcuaderno.github.io](https://github.com/elcuaderno/elcuaderno.github.io) | The website, with install steps for every platform. |
 | [bocetos](https://github.com/elcuaderno/bocetos) | Design proposals for the apps, each as [a page](https://elcuaderno.github.io/bocetos/) and a PDF. |
+| [muestra](https://github.com/elcuaderno/muestra) | A sample vault of invented notes, to try the apps with. |
 | [.github](https://github.com/elcuaderno/.github) | This profile, the community files, the brand and the shared workflows. |
 
 ## How they fit together
@@ -37,7 +38,7 @@ The three apps share no code, but they share rules. A rule that more than one ap
 
 - **macOS:** `brew install --cask elcuaderno/tap/daftar`
 - **Linux:** `yay -S daftar-bin` on Arch, or the archive from a [release](https://github.com/elcuaderno/daftar-linux/releases)
-- **Android:** the APK from a [release](https://github.com/elcuaderno/daftar-android/releases), or through [Obtainium](https://github.com/ImranR98/Obtainium); listings on Google Play and F-Droid are in preparation
+- **Android:** the APK from a [release](https://github.com/elcuaderno/daftar-android/releases), or through [Obtainium](https://github.com/ImranR98/Obtainium); a listing on Google Play is in preparation
 - **The command line:** `brew install elcuaderno/tap/daftar-cli`, or `yay -S daftar-cli-bin`
 
 ## Contributing
