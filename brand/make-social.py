@@ -1,4 +1,4 @@
-"""Makes the social preview of each repository, social/<name>.png. `just brand` runs it."""
+"""Makes the social preview of each repository, social/<name>.png, and Google Play's feature graphic, social/play-feature.png. `just brand` runs it."""
 
 import base64
 import io
@@ -54,7 +54,7 @@ face = hb.Font(hb.Face(data.getvalue()))
 glyphs = font.getGlyphSet()
 
 
-def lettering(line, y, size, color, width=775):
+def lettering(line, y, size, color, width=775, left=80):
     buf = hb.Buffer()
     buf.add_str(line)
     buf.guess_segment_properties()
@@ -74,7 +74,7 @@ def lettering(line, y, size, color, width=775):
             )
         x += pos.x_advance
     return (
-        f'<g fill="#{color}" transform="translate(80 {y}) scale({scale} {-scale})">'
+        f'<g fill="#{color}" transform="translate({left} {y}) scale({scale} {-scale})">'
         + "".join(paths)
         + "</g>"
     )
@@ -87,6 +87,18 @@ tile = (
 data = io.BytesIO()
 tile.save(data, "PNG")
 encoded = base64.b64encode(data.getvalue()).decode()
+
+
+def draw(svg, name, size):
+    png = root / f"social/{name}.png"
+    with tempfile.NamedTemporaryFile("w", suffix=".svg", encoding="utf-8") as file:
+        file.write(svg)
+        file.flush()
+        subprocess.run(["rsvg-convert", "-o", png, file.name], check=True)
+    with Image.open(png) as card:
+        assert card.size == size
+
+
 for name, title, description, accent in projects:
     url = "github.com/elcuaderno"
     if name == "website":
@@ -104,10 +116,16 @@ for name, title, description, accent in projects:
 <clipPath id="tile"><rect x="916" y="66" width="284" height="284" rx="68"/></clipPath>
 <image clip-path="url(#tile)" x="916" y="66" width="284" height="284" xlink:href="data:image/png;base64,{encoded}"/>
 </svg>"""
-    png = root / f"social/{name}.png"
-    with tempfile.NamedTemporaryFile("w", suffix=".svg", encoding="utf-8") as file:
-        file.write(svg)
-        file.flush()
-        subprocess.run(["rsvg-convert", "-o", png, file.name], check=True)
-    with Image.open(png) as card:
-        assert card.size == (1280, 640)
+    draw(svg, name, (1280, 640))
+
+# Google Play may cut the edges, so everything stays 64 pixels inside them.
+svg = f"""<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="500" viewBox="0 0 1024 500">
+<rect width="1024" height="500" fill="#faf9f5"/>
+<path fill="#32745f" d="M64 0h84v117l-42-19-42 19Z"/>
+{lettering("Daftar", 268, 128, "32745f", 500, 64)}
+{lettering("Your Markdown vault in Git,", 346, 38, "2a2a28", 500, 64)}
+{lettering("offline on your phone", 398, 38, "2a2a28", 500, 64)}
+<clipPath id="tile"><rect x="616" y="78" width="344" height="344" rx="82"/></clipPath>
+<image clip-path="url(#tile)" x="616" y="78" width="344" height="344" xlink:href="data:image/png;base64,{encoded}"/>
+</svg>"""
+draw(svg, "play-feature", (1024, 500))

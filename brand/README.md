@@ -10,10 +10,11 @@ The logo is Daftar's app icon: a panda that writes in a notebook, in front of an
 | `avatar.png` | The organization's avatar on GitHub: the icon at 500 × 500 |
 | `banner/light.png`, `banner/dark.png` | The banner of the organization's profile, 1660 × 480 |
 | `social/<repository>.png` | The social preview of each repository, 1280 × 640, with a bookmark in its own colour |
+| `social/play-feature.png` | The feature graphic of Daftar on Google Play, 1024 × 500 |
 
 ```bash
 sips -z 500 500 icon.png --out avatar.png
-just brand # the banner and the social previews; it needs uv and rsvg-convert
+just brand # the banner, the social previews and the feature graphic; it needs uv and rsvg-convert
 ```
 
 A new repository gets a line in `make-social.py`. GitHub has no API for the social preview, so a person uploads it in the settings of the repository. `social/website.png` is also `site/assets/social-preview.png` on the website, and `social/org.png` is for this repository.
